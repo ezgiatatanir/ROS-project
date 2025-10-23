@@ -1,0 +1,38 @@
+<launch>
+  <arg name="model" default="burger"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+  <arg name="use_sim_time" value="true"/>
+  <arg name="world_name" value="$(find turtlebot3_gazebo)/worlds/turtlebot3_world.world"/>
+</include>
+
+  <!-- Robot 1 -->
+  <group ns="tb3_0">
+    <param name="robot_description" command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_$(arg model).urdf.xacro'" />
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="state_pub"/>
+    <node name="spawn_tb3_0" pkg="gazebo_ros" type="spawn_model"
+          args="-urdf -model tb3_0 -x 2 -y 1 -z 0 -Y 0 -param robot_description"/>
+  </group>
+
+  <!-- Robot 2 -->
+  <group ns="tb3_1">
+    <param name="robot_description" command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_$(arg model).urdf.xacro'" />
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="state_pub"/>
+    <node name="spawn_tb3_1" pkg="gazebo_ros" type="spawn_model"
+          args="-urdf -model tb3_1 -x 2 -y 0 -z 0 -Y 0 -param robot_description"/>
+  </group>
+
+  <!-- Robot 3 -->
+  <group ns="tb3_2">
+    <param name="robot_description" command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_$(arg model).urdf.xacro'" />
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="state_pub"/>
+    <node name="spawn_tb3_2" pkg="gazebo_ros" type="spawn_model"
+          args="-urdf -model tb3_2 -x 2 -y -1 -z 0 -Y 0 -param robot_description"/>
+  </group>
+
+  <!-- Node'lar -->
+  <node pkg="beginner_tutorials" type="CornerFollower.py" name="corner_follower" output="screen"/>
+  <node pkg="beginner_tutorials" type="robot_tf_broadcaster.py" name="tf_broadcaster" output="screen"/>
+  <node pkg="beginner_tutorials" type="robot_tf_listener.py" name="tf_listener" output="screen"/>
+</launch>
+

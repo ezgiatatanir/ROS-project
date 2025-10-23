@@ -1,0 +1,34 @@
+<launch>
+
+    <!-- YAML parametre dosyasını yükle -->
+    <rosparam file="$(find yasar_final_project)/config/params.yaml" command="load"/>
+
+    <!-- Stage simülatörünü dünya dosyasıyla birlikte başlat -->
+    <node pkg="stage_ros" type="stageros" name="stageros" args="$(find yasar_final_project)/worlds/final_project.world" respawn="false">
+        <param name="base_watchdog_timeout" value="0.2"/>
+    </node>
+
+    <!-- Ayar (Settings) servisini sunan düğümü başlat -->
+    <node pkg="yasar_final_project" type="settings_server.py" name="settings_server_node" output="screen"/>
+
+    <!-- Robot 1 (robot_0 in Stage) -->
+    <group ns="robot_0">
+        <node pkg="yasar_final_project" type="robot_controller.py" name="robot_1_controller" output="screen">
+            <param name="robot_name" value="robot_0"/>
+            <param name="robot_id" value="1"/>
+            <param name="other_robot_name" value="robot_1"/>
+            <param name="award_limit" value="4"/>
+        </node>
+    </group>
+    
+    <!-- Robot 2 (robot_1 in Stage) -->
+    <group ns="robot_1">
+        <node pkg="yasar_final_project" type="robot_controller.py" name="robot_2_controller" output="screen">
+            <param name="robot_name" value="robot_1"/>
+            <param name="robot_id" value="2"/>
+            <param name="other_robot_name" value="robot_0"/>
+            <param name="award_limit" value="3"/>
+        </node>
+    </group>
+
+</launch>
